@@ -40,10 +40,11 @@ preprocessor.json
   },
   "preprocessors": {
     "mcgill_categorizer": {
-      "name": "Dummy", // ID of webgraphic possibly the file name
-      "graphicType": "photo", // ML recognized graphics type
-      "scene": "Scene name", // ML recognized scene
+      "name": "Dummy", // ID of webgraphic possibly the file name ()
+      "graphicType": "photo", // ML recognized graphics type [photo, cartoon, chart]
+      "scene": "Scene name", // ML recognized scene [park, kitchen, living room, ...]
       "graphic size": [pixelX, pixelY],
+      "intro":  name++" is a "++graphicType" of a "++scene++" with",
       "objects": [
         { "ID": 1, // incremental ID possibly part of the name of corresponding TTS audiofile
           "isItem": true, // true for items false for groups
@@ -70,7 +71,7 @@ preprocessor.json
           "isItem": false, // this is a group
           "type": "group of 3 persons", // will contain all persons strings mentions how many
           "confidence": [5percentile, 95percentile],
-          "members": [ ID1, ID2, ID3]
+          "members": [ ID1, ID2, ID3 ]
         }
       ]
     }
