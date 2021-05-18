@@ -44,7 +44,7 @@ preprocessor.json
       "graphicType": "photo", // ML recognized graphics type [photo, cartoon, chart]
       "scene": "Scene name", // ML recognized scene [park, kitchen, living room, ...]
       "graphic size": [pixelX, pixelY],
-      "intro":  name++" is a "++graphicType" of a "++scene++" with",
+      "intro":  name++" is a "++graphicType" of a "++scene,
       "objects": [
         { "ID": 1, // incremental ID possibly part of the name of corresponding TTS audiofile
           "isItem": true, // true for items false for groups
