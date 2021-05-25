@@ -1,0 +1,45 @@
+# Handlers, Preprocessors and Services: What are they?
+
+The server architecture is not monolithic. Instead, it is built up of various components running as Docker services (in swarm mode) or Docker containers (regularly). These components fill various roles in the process of creating renderings to be sent to the user, but they all communicate with each other using HTTP and are *stateless*. They should also all follow typical coding guidelines for the language they are written in, for example PEP 8 for Python.
+
+## Preprocessors
+
+Preprocessors are components that add additional data to a [request](https://github.com/Shared-Reality-Lab/auditory-haptic-graphics-server/blob/schemas/request.schema.json) sent by the client. This data can be as simple as checking if the URL of the page matches some pattern (e.g., is it from CNN?) or as complicated as performing some ML process on the image. Whatever a preprocessor does it MUST:
+
+1. Listen for POST requests at the `/atp/preprocessor` route where the body is the previously mentioned request JSON.
+2. Reply to these POST requests with a [properly-formatted response](https://github.com/Shared-Reality-Lab/auditory-haptic-graphics-server/blob/schemas/preprocessor-response.schema.json) in the event the preprocessor action succeeds.
+    * If the request is improperly formatted, the preprocessor must respond with a 400 status and SHOULD report the error in the body of the response.
+    * The preprocessor should also check if the response generated passes validation. If it performs this check and the response fails, it must respond with a 500 status indicating the issue occurred in the preprocessor.
+3. The response must be generated and sent within 15 seconds as of 2021-05-25. If a response is not received in this time, the connection is broken and the preprocessor data will not be available later on.
+
+## Handlers
+
+Handlers are component that, using the preprocessor data and the request itself, generate renderings that can be selected by the user. These renderings are accompanied by a confidence score (0&ndash;100%) indicating how likely it is that the rendering correctly conveys information on the source image. 0% indicates that the handler is absolutely certain any rendering is incorrect, while 100% should be reserved for manually created renderings for certain media (e.g., a handler that displays a custom map of the metro network and nothing else). Handlers have similar requirements to preprocessors in that they must:
+
+1. Respond to POST requests at `/atp/handler` containing the request JSON with a [well-formatted response](https://github.com/Shared-Reality-Lab/auditory-haptic-graphics-server/blob/schemas/handler-response.schema.json).
+2. If the request JSON is not properly formatted, it must respond with a 400 error.
+3. If for any other reason the handler cannot generate a proper response, it must respond with a 500 error.
+4. The handler should respond as quickly as possible despite not having a fixed timeout period. It is likely that at some point handlers that do not respond quickly will be cancelled.
+
+## Services
+
+Services perform fixed convenience jobs to multiple preprocessors and handlers. A service should essentially do one kind of thing well, like TTS, that is likely to be reused. Services are less strictly defined than preprocessors and handlers, but still should follow some guidelines:
+
+1. For ease of use, they should respond to requests on port 80.
+2. Each service should define the requests and responses it deals with.
+    * If possible, these should be shared across a type of service to permit easily switching (e.g., all TTS services use a shared interface).
+3. The route for requests should be `/service/[generic type]/[specific command]`. E.g., creating a set of TTS audio uses `/service/tts/segment-tts`.
+
+# Docker Compose Configuration
+
+This section applies to preprocessors and handlers. Services also run in Docker, but do not need this configuration as they don't need to be advertised to a central service. The preprocessors and handlers need to be visible to a receiver component that actually receives the request from the client, passes this to other components in order, and enforces schema compliance.
+
+To find these other components, the receiver connects to the Docker daemon and looks for services/containers with certain labels. For preprocessors, the preprocessor must contain the label `ca.mcgill.cim.bach.atp.preprocessor` where its value is a number. This number is used to sort the preprocessors. So all preprocessors with this label set to 1 will run before those set to 2. This is used to allow preprocessors to ensure access to information from other preprocessor processes.
+For handlers, this label is `ca.mcgill.cim.bach.atp.handler` which MUST be set to the string `"enable"`. Handlers run in parallel, and so no ordering is required.
+
+Both handlers and preprocessors are assumed to be running on port 80 by default. If they do not use this port, then they must specify the port using the `ca.mcgill.cim.bach.atp.port` label. So, a preprocessor that relies on data from another preprocessor and listens to port 8080 would have the following labels fragment in a Docker compose file:
+```yaml
+labels:
+    ca.mcgill.cim.bach.atp.preprocessor: 2
+    ca.mcgill.cim.bach.atp.port: 8080
+```
