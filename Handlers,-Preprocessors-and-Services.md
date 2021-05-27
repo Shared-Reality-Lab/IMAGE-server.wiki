@@ -19,7 +19,7 @@ Handlers are component that, using the preprocessor data and the request itself,
 1. Respond to POST requests at `/atp/handler` containing the request JSON with a [well-formatted response](https://github.com/Shared-Reality-Lab/auditory-haptic-graphics-server/blob/schemas/handler-response.schema.json).
 2. If the request JSON is not properly formatted, it must respond with a 400 error.
 3. If for any other reason the handler cannot generate a proper response, it must respond with a 500 error.
-4. The handler should respond as quickly as possible despite not having a fixed timeout period. It is likely that at some point handlers that do not respond quickly will be cancelled.
+4. The handler should respond as quickly as possible despite not having a fixed timeout period. It is likely that at some point handlers that do not respond quickly will be cancelled. Since many handlers will run in parallel, resource contention will be an issue. So, it may be most efficient to emphasize quickly deciding that the handler cannot produce a good rendering, and terminate as early as possible, rather than generating an entire rendering that will have a low confidence score.
 
 ## Services
 
