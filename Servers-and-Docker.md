@@ -8,7 +8,8 @@ We're using bach.cim.mcgill.ca for our development/test server. A second machine
 * There is a #bach channel in the SRL slack. If you care about what happens on bach (reboots, storage issues, etc.) make sure you are subscribed.
 * Jeff and Juliette are the bach (and therefore docker) point people for the IMAGE team. Contact one of them if anything is unclear. Also make them aware if you have any issues that would impact server/docker status, since unless you've told them, they will happily let other groups do docker prunes or reboot the server without necessarily checking with the IMAGE team.
 * For machine learning, bach has two NVIDIA graphics cards. These can be in use for experiments, so we cannot put these under heavy load without checking with other users.
-* There is currently no automatic backup of these servers, so make sure you have everything saved safely elsewhere in case the entire server fails. Normally, this should mean pulling from git to update the server.
+  * GPUs aren't available to docker containers by default. Be sure to read [the docs](https://docs.docker.com/compose/gpu-support/) if you need them.
+* **There is currently no automatic backup of these servers**, so make sure you have everything saved safely elsewhere in case the entire server fails. Normally, this should mean pulling from git to update the server.
 
 ## Docker
 
@@ -16,7 +17,7 @@ IMAGE uses many docker containers working together to take requests from the bro
 
 ### Howto
 1. If you need to work with Docker, you'll need to have Jeremy add you as a member of the docker group.
-2. There are many docker tutorials online. If you haven't used docker before, please do some self-study to get the basics.
+2. There are many docker tutorials online. If you haven't used docker before, please do some self-study to get the basics. The official docker documentation is good and up to date.
 3. Be careful: With great power comes great responsibility. There is no protection between docker containers or images. If you run the wrong command (be especially careful with commands like "docker prune") you can easily damage other projects.
 
 ### Requirements you MUST follow
@@ -24,10 +25,13 @@ IMAGE uses many docker containers working together to take requests from the bro
 2. Naming images and containers: All images and containers must be named in a way that makes it clear what they are, and what project they are used by. Default randomly assigned names are not allowed.
 3. No pruning: Do not run "prune" even if you think it is super safe. Instead ask Jeff or Juliette to do it. In particular, do NOT run 'docker container prune', since other teams have data inside non-running containers, and they may not be easy (or even possible) to re-create. Members of the IMAGE project are not allowed to put non-static data inside containers (see next point), but we have to avoid causing problems with other projects that have done this.
 4. Containers must be disposable: Do not create any data or configuration inside a running container. Map a volume instead. If you are running 'docker exec -it' for anything except debugging or seeing status, you're likely breaking this rule. Put another way: [Docker containers are not virtual machines](https://www.docker.com/blog/containers-are-not-vms/).
+5. Volumes should be backed up: While volumes are persistent and not deleted with typical pruning, they're still fragile. Volume data can be deleted or overwritten by anyone in the docker group and is less safe than a file in your home directory. Anything that needs to be saved for a long period of time or can't be easily recreated should have a copy outside of docker altogether and possibly outside of Bach.
 
 ### Helpful notes
 1. The "glances" command will show you an overview of all the running containers and lets you watch as they are created and destroyed.
 2. If you're temporarily using a container, "docker run --rm" will automatically destroy the container when it is stopped, and prevent docker container clutter.
+3. Using [compose](https://docs.docker.com/compose/gettingstarted/) is a good way to keep track of containers. It lets you set up multi-container environments in an easy, reproducible way, and gives sensible names by default. It is highly recommended for anything that won't be immediately deleted.
+4. You may have TLS issues when using git and a remote repository over https. If this happens, [using git over SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) should sidestep the problem. Version control is important!
 
 ### Unresolved issues and Future plans
 * Right now, Bach has a traefik reverse proxy running (in docker, of course). This is owned by Antoine, who is no longer officially affiliated with the lab. If you need to do something like change the traefik debugging log level, this will require coordination. If someone becomes the SRL Docker Czar, they will handle these issues that cut across all projects on the server, but there is no such person at this time. Contact Jeff or Juliette before messing with containers or docker-compose files not exclusively owned by the IMAGE project.
