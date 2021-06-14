@@ -11,6 +11,16 @@ We're using bach.cim.mcgill.ca for our development/test server. A second machine
   * GPUs aren't available to docker containers by default. Be sure to read [the docs](https://docs.docker.com/compose/gpu-support/) if you need them.
 * **There is currently no automatic backup of these servers**, so make sure you have everything saved safely elsewhere in case the entire server fails. Normally, this should mean pulling from git to update the server.
 
+## ML Models for IMAGE
+
+* Do **not** commit ML models to the git repositories. Git suffers with large, binary files and with large repositories, and so ML models pose a problem.
+* If you are using someone else's model:
+  * In Docker, download the model into your image using something like `wget`. Note that this means the download should happen in the Dockerfile, not at runtime!
+  * Clearly document where you got the model from. Ideally this would be a repository/archive with the software plus a paper on the model if one exists, but if not anything necessary so another person can understand what is happening.
+* If you are making your own model:
+  * Clearly document the dataset used to train and the method you followed. It should be possible for anyone to recreate your model.
+  * Store the model file on Bach under `/var/atp/models` and download the file into your Docker image from `https://bach.cim.mcgill.ca/atp/models/[YOUR MODEL]`.
+
 ## Docker
 
 IMAGE uses many docker containers working together to take requests from the browser extension and return renderings. Please read this section carefully before working with Docker on any of the SRL servers.
