@@ -14,7 +14,7 @@ We're using bach.cim.mcgill.ca for our development/test server. A second machine
 ## ML Models for IMAGE
 
 * Do **not** commit ML models to the git repositories. Git suffers with large, binary files and with large repositories, and so ML models pose a problem.
-* If you are using someone else's model:
+* If you are using a model that is publicly available elsewhere:
   * In Docker, download the model into your image using something like `wget`. Note that this means the download should happen in the Dockerfile, not at runtime!
   * Clearly document where you got the model from. Ideally this would be a repository/archive with the software plus a paper on the model if one exists, but if not anything necessary so another person can understand what is happening.
 * If you are making your own model:
