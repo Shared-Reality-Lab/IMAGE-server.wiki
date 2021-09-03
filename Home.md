@@ -5,7 +5,7 @@ This page is for those joining the project as contributors.
 
 ## Project Board
 
-The center point for working on IAMGE is our [IMAGE Project Board](https://github.com/orgs/Shared-Reality-Lab/projects/1), where we track all our work items and issues across multiple repositories. Guidelines:
+The center point for working on IMAGE is our [IMAGE Project Board](https://github.com/orgs/Shared-Reality-Lab/projects/1), where we track all our work items and issues across multiple repositories. Guidelines:
 
 * Make issues specific and measurable so it is easy to determine whether it is complete (e.g., "work on x" can linger forever)
 * Never move an issue left in the project board without discussing with your lead and adding an @jeffbl comment
@@ -22,15 +22,15 @@ The center point for working on IAMGE is our [IMAGE Project Board](https://githu
 If you're on the McGill development team, we have some additional internal resources you'll need to sign up for. Ask @jeffbl for info.
 
 * For general SRL tools, e.g., group calendar, lab policies, etc., see the [SRL internal wiki](http://www.cim.mcgill.ca/srlwiki/).
-* We use Slack for quick communication, meeting reminders, etc. but please don't use it as a substitute for github issues
+* We use Slack for quick communication, meeting reminders, etc. but please don't use it as a substitute for github issues.
 * In the Slack #general channel, there are pinned messages pointing to:
   * Google Drive, containing internal documentation related to funding, user studies, etc. Some documents you may want to scan when you first join:
-    * StatementOfWork: what we've promised to the funder
+    * StatementOfWork: what we've promised to the funder.
     * Quarter/Month Schedule: SoW broken out in more readable format, with added internal goals
     * Open Source Audit: Spreadsheet of open source components we use. Must be kept up-to-date, since this creates licensing and acknowledgement obligations.
     * Orgchart: An overview of how everyone fits together on the project
   * Password for internal section of public website, for installing extension, test pages, etc.
-  * Times and online links to weekly meetings.
+  * Times and online links to weekly meetings
 * Zotero library of relevant papers and articles
 
 
