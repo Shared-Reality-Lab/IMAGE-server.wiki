@@ -21,7 +21,7 @@ The center point for working on IMAGE is our [IMAGE Project Board](https://githu
 
 If you're on the McGill development team, we have some additional internal resources you'll need to sign up for. Ask @jeffbl for info.
 
-* For general SRL tools, e.g., group calendar, lab policies, etc., see the [SRL internal wiki](http://www.cim.mcgill.ca/srlwiki/).
+* For general SRL tools, e.g., group calendar, lab policies, etc., see the [SRL internal wiki](http://www.cim.mcgill.ca/srlwiki/). Note that you will need to use the McGill VPN to get in.
 * We use Slack for quick communication, meeting reminders, etc. but please don't use it as a substitute for github issues.
 * In the Slack #general channel, there are pinned messages pointing to:
   * Google Drive, containing internal documentation related to funding, user studies, etc. Some documents you may want to scan when you first join:
