@@ -34,5 +34,6 @@ If you're on the McGill development team, we have some additional internal resou
   * Password for internal section of public website, for installing extension, test pages, etc.
   * Times and online links to weekly meetings
 * Zotero library of relevant papers and articles
+* Anything user testing and/or participant-related such as testing procedures, consent forms, and REBs is STRICTLY controlled as per McGill confidentiality practices. Some UX resources may be found in the UX repo or be found in the UX repo wiki. For anything else, contact @Cybernide for access.
 
 
