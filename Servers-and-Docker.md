@@ -1,13 +1,13 @@
 # Practical notes on server use
 
-We're using bach.cim.mcgill.ca for our development/test server. A second machine, unicorn.cim.mcgill.ca, is available for testing. Note that other projects are using these servers as well, so we have to be good citizens.
+We're using bach.cim.mcgill.ca for our production server. A second machine, unicorn.cim.mcgill.ca, is available for testing. Note that other projects are using these servers as well, so we have to be good citizens.
 
 ## General use
 
-* Jeremy can create you an account on bach. You'll need to be in the atp group to access the /var/atp directory, which contains the persistent content for our docker containers, including the website.
-* There is a #bach channel in the SRL slack. If you care about what happens on bach (reboots, storage issues, etc.) make sure you are subscribed.
-* Jeff and Juliette are the bach (and therefore docker) point people for the IMAGE team. Contact one of them if anything is unclear. Also make them aware if you have any issues that would impact server/docker status, since unless you've told them, they will happily let other groups do docker prunes or reboot the server without necessarily checking with the IMAGE team.
-* For machine learning, bach has two NVIDIA graphics cards. These can be in use for experiments, so we cannot put these under heavy load without checking with other users.
+* Jeremy can create you an account on unicorn. You'll need to be in the atp group to access the /var/docker/atp directory, which contains the persistent content for our docker containers, including the website.
+* There is a #unicorn channel in the SRL slack. If you care about what happens on bach (reboots, storage issues, etc.) make sure you are subscribed.
+* Jeff and Juliette are the unicorn/bach (and therefore docker) point people for the IMAGE team. Contact one of them if anything is unclear. Also make them aware if you have any issues that would impact server/docker status, since unless you've told them, they will happily let other groups do docker prunes or reboot the server without necessarily checking with the IMAGE team.
+* For machine learning, uniocrn only has one NVIDIA graphics card. We cannot put these under heavy load on an ongoing basis without checking with other users. Normally, you bring up your containers to test, do you test, then shut them down to free resources for others.
   * GPUs aren't available to docker containers by default. Be sure to read [the docs](https://docs.docker.com/compose/gpu-support/) if you need them.
 * **There is currently no automatic backup of these servers**, so make sure you have everything saved safely elsewhere in case the entire server fails. Normally, this should mean pulling from git to update the server.
 
@@ -26,12 +26,12 @@ We're using bach.cim.mcgill.ca for our development/test server. A second machine
 IMAGE uses many docker containers working together to take requests from the browser extension and return renderings. Please read this section carefully before working with Docker on any of the SRL servers.
 
 ### Howto
-1. If you need to work with Docker, you'll need to have Jeremy add you as a member of the docker group.
+1. If you need to work with Docker, you'll need to have Jeremy add you as a member of the docker group. Log out and back in for this change to take effect.
 2. There are many docker tutorials online. If you haven't used docker before, please do some self-study to get the basics. The official docker documentation is good and up to date.
 3. Be careful: With great power comes great responsibility. There is no protection between docker containers or images. If you run the wrong command (be especially careful with commands like "docker prune") you can easily damage other projects.
 
 ### Requirements you MUST follow
-1. Bach is for production: It is not a place to experiment with docker. You can run docker on your personal machine to learn how to use it.
+1. Bach is for production: It is not a place to experiment with docker. You can run docker on your personal machine to learn how to use it, or use unicorn for testing.
 2. Naming images and containers: All images and containers must be named in a way that makes it clear what they are, and what project they are used by. Default randomly assigned names are not allowed.
 3. No pruning: Do not run "prune" even if you think it is super safe. Instead ask Jeff or Juliette to do it. In particular, do NOT run 'docker container prune', since other teams have data inside non-running containers, and they may not be easy (or even possible) to re-create. Members of the IMAGE project are not allowed to put non-static data inside containers (see next point), but we have to avoid causing problems with other projects that have done this.
 4. Containers must be disposable: Do not create any data or configuration inside a running container. Map a volume instead. If you are running 'docker exec -it' for anything except debugging or seeing status, you're likely breaking this rule. Put another way: [Docker containers are not virtual machines](https://www.docker.com/blog/containers-are-not-vms/).
@@ -45,6 +45,6 @@ IMAGE uses many docker containers working together to take requests from the bro
 5. If you're building images on Bach, tag them with a version or date in addition to "latest". When a new image is built with the same tag, the other becomes unlisted and is more difficult to remove.
 
 ### Unresolved issues and Future plans
-* Right now, Bach has a traefik reverse proxy running (in docker, of course). This is owned by Antoine, who is no longer officially affiliated with the lab. If you need to do something like change the traefik debugging log level, this will require coordination. If someone becomes the SRL Docker Czar, they will handle these issues that cut across all projects on the server, but there is no such person at this time. Contact Jeff or Juliette before messing with containers or docker-compose files not exclusively owned by the IMAGE project.
+* Right now, bach and unicorn have a traefik reverse proxy running (in docker, of course). On bach, this is owned by Antoine, who is no longer officially affiliated with the lab. If you need to do something like change the traefik debugging log level, this will require coordination. If someone becomes the SRL Docker Czar, they will handle these issues that cut across all projects on the server, but there is no such person at this time. Contact Jeff or Juliette before messing with containers or docker-compose files not exclusively owned by the IMAGE project.
 * We would like to run 'docker image prune -a' every night, but there is uncertainty about old projects being OK with this. We ran it once in late May 2021, and nothing terrible happened, but we don't have a mechanism to make this a policy for the entire lab.
 * We would also like to run 'docker container prune' every night, but we know there are currently issues with this. As old projects are updated, they should me moved to a model where containers are disposable, to make this possible. Otherwise, we're guaranteed to have a buildup of old containers.
