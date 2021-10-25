@@ -1,6 +1,6 @@
 # Practical notes on server use
 
-We're using bach.cim.mcgill.ca for our development/test server. A second machine "blow" may be available soon to take on the testing role, to prevent issues with Bach. Note that other projects are using these servers as well, so we have to be good citizens.
+We're using bach.cim.mcgill.ca for our development/test server. A second machine, unicorn.cim.mcgill.ca, is available for testing. Note that other projects are using these servers as well, so we have to be good citizens.
 
 ## General use
 
