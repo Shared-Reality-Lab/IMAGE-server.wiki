@@ -1,3 +1,5 @@
+*IMPORTANT: These examples are out of date. Real examples can be generated using the debug functions in the extension.*
+
 query.json
 ```
 {
