@@ -1,3 +1,5 @@
+*IMPORTANT: This protocol is not used in practice and this page will eventually be updated to what is actually used for communications between handlers and SuperCollider over OSC.*
+
 # OSC Protocol for Services
 
 OSC isn't a reliable protocol, especially when used over UDP. It's also the best
