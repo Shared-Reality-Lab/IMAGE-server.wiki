@@ -3,7 +3,7 @@
 An overall description of IMAGE can be found at [IMAGE Project Public Website](https://image.a11y.mcgill.ca).
 This page is for those joining the project as contributors.
 
-McGill ATP members: Please keep in mind that all of the code repos (currently everything except UX, and including this one) will eventually be made public, so make sure to author content and comments appropriately, and do not include any internal links or resources, including passwords or account information.
+McGill ATP members: Please keep in mind that the IMAGE code repos are public, so make sure to author content and comments appropriately, and do not include any internal links or resources, including passwords or account information.
 
 ## Project Board
 
