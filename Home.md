@@ -16,7 +16,10 @@ The center point for working on IMAGE is our [IMAGE Project Board](https://githu
 
 ## Development Resources
 
-* SRL repos beginning with atp-* are IMAGE repos. Each should be described on its homepage
+* SRL repos beginning with IMAGE-* or atp-* are IMAGE repos. Each should be described on its homepage. Public ones are:
+  * Server components: https://github.com/Shared-Reality-Lab/IMAGE-server
+  * Browser extension: https://github.com/Shared-Reality-Lab/IMAGE-browser
+  * Graphics used for testing and associated test scripts: https://github.com/Shared-Reality-Lab/IMAGE-test-graphics
 * Wiki pages (default in the server repo, if not repo-specific) cover things like the test/production servers, docker usage, etc.
 
 ## McGill Internal Development
