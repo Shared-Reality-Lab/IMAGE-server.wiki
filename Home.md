@@ -16,7 +16,7 @@ The center point for working on IMAGE is our [IMAGE Project Board](https://githu
 
 ## Development Resources
 
-* SRL repos beginning with IMAGE-* or atp-* are IMAGE repos. Each should be described on its homepage. Public ones are:
+* SRL repos beginning with IMAGE-* are project repos. Each should be described on its homepage. Public ones are:
   * Server components: https://github.com/Shared-Reality-Lab/IMAGE-server
   * Browser extension: https://github.com/Shared-Reality-Lab/IMAGE-browser
   * Graphics used for testing and associated test scripts: https://github.com/Shared-Reality-Lab/IMAGE-test-graphics
@@ -30,11 +30,9 @@ If you're on the McGill development team, we have some additional internal resou
 * We use Slack for quick communication, meeting reminders, etc. but please don't use it as a substitute for github issues.
 * In the Slack #general channel, there are pinned messages pointing to:
   * Google Drive, containing internal documentation related to funding, user studies, etc. Some documents you may want to scan when you first join:
-    * StatementOfWork: what we've promised to the funder.
-    * Quarter/Month Schedule: SoW broken out in more readable format, with added internal goals
+    * StatementOfWork: what we've promised to funders
     * Open Source Audit: Spreadsheet of open source components we use. Must be kept up-to-date, since this creates licensing and acknowledgement obligations.
     * Orgchart: An overview of how everyone fits together on the project
-  * Password for internal section of public website, for installing extension, test pages, etc.
   * Times and online links to weekly meetings
 * Zotero library of relevant papers and articles
 
