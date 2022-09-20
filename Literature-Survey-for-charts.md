@@ -21,9 +21,15 @@ If we plan on expanding IMAGE to the charts domain, the best possible method wou
 
 References:
 [1]Savva, Manolis, et al. "Revision: Automated classification, analysis and redesign of chart images." Proceedings of the 24th annual ACM symposium on User interface software and technology. 2011.
+
 [2]Dai, Wenjing, et al. "Chart decoder: Generating textual and numeric information from chart images automatically." Journal of Visual Languages & Computing 48 (2018): 101-109.
+
 [3]Jung, Daekyoung, et al. "Chartsense: Interactive data extraction from chart images." Proceedings of the 2017 chi conference on human factors in computing systems. 2017.
+
 [4]Mishra, Prerna, et al. "ChartVi: Charts summarizer for visually impaired." Journal of Computer Languages 69 (2022): 101107.
+
 [5]Cliche, Mathieu, et al. "Scatteract: Automated extraction of data from scatter plots." Joint European conference on machine learning and knowledge discovery in databases. Springer, Cham, 2017.
+
 [6]Poco, Jorge, and Jeffrey Heer. "Reverse‐engineering visualizations: Recovering visual encodings from chart images." Computer graphics forum. Vol. 36. No. 3. 2017.
+
 [7]Al-Zaidy, Rabah A., Sagnik Ray Choudhury, and C. Lee Giles. "Automatic summary generation for scientific data charts." Workshops at the thirtieth aaai conference on artificial intelligence. 2016.
