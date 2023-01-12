@@ -7,7 +7,7 @@ McGill team members: Please keep in mind that the IMAGE code repos are public, s
 
 ## Project Board
 
-The center point for working on IMAGE is our [IMAGE Project Board](https://github.com/orgs/Shared-Reality-Lab/projects/1), where we track all our work items and issues across multiple repositories. Guidelines:
+The center point for working on IMAGE is our [IMAGE Project Board](https://github.com/orgs/Shared-Reality-Lab/projects/2), where we track all our work items and issues across multiple repositories. Guidelines:
 
 * Make issues specific and measurable so it is easy to determine whether it is complete (e.g., "work on x" can linger forever)
 * Never move an issue left in the project board without discussing with your lead and adding an @jeffbl comment
