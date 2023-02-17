@@ -1,3 +1,18 @@
+# For Linux / Mac
+
+From a terminal, you should be able to `ssh unicorn.cim.mcgill.ca` to connect to unicorn. Set up [SSH keys](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-2) both for security and because it is far more convenient!
+
+To use github while you are logged into unicorn, you will need to upload your public key to github through your github settings. However, DO NOT put your private key on unicorn so that you can `git clone` from github while on unicorn! The correct way is to use ForwardAgent in your `~/.ssh/config`. This will safely forward your private key(s) through unicorn to github. For example, my `~/.ssh/config` on my laptop contains:
+
+```
+ Host unicorn
+ 	HostName unicorn.cim.mcgill.ca
+ 	ForwardAgent yes
+```
+
+Then, from my laptop, I can `ssh unicorn`, then once I'm logged in, `git clone --recurse-submodules git@github.com:Shared-Reality-Lab/IMAGE-server.git`, and I don't have to type a password since my private key on my local computer is being forwarded to github for authentication. It might ask you to set your email address. Make sure to set it to one that is associated with your github account. At this point, you should be able to branch, make changes, and push to github, not passwords necessary!
+
+
 # For Windows
 
 If you have a Windows machine and you are having trouble connecting to Unicorn or others via SSH fear not! This a fairly common problem and we will be addressing this issue in no time. Usually, this happens because Windows does not have the SSH-agent turned on by default which won't allow you to properly leverage the "Forwarding Agent" that will allow you to clone github repos on Unicorn.
