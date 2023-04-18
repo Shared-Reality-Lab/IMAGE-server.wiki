@@ -6,6 +6,7 @@ To use github while you are logged into unicorn, you will need to upload your pu
 
 ```
  Host unicorn
+        User <your unicorn account name>
  	HostName unicorn.cim.mcgill.ca
  	ForwardAgent yes
 ```
