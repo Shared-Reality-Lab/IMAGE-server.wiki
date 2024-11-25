@@ -6,24 +6,4 @@ The recommended structure for a Dockerfile --
 This results in the most efficient caching, and faster rebuilds. System dependencies are the least likely to change, so placing them first allows Docker to cache this layer and avoid redundant installations during rebuilds. Python dependencies, specified in requirements.txt, are next because they change more frequently than system dependencies but less often than the application code. By adding schemas before the application code, we ensure they are cached separately, hence reducing rebuild times if only the application code changes.
 Finally, placing the application code last suggets its higher likelihood of frequent updates, so changes to the code do not invalidate the cache for the earlier layers. 
 
-Example: collage-detector
-
-`FROM python:3`
-
-`RUN adduser --disabled-password python`
-`WORKDIR /app`
-`ENV PATH="/home/python/.local/bin:${PATH}"`
-
-`RUN apt-get update && apt-get install -y python3-opencv wget && apt-get clean && rm -rf /var/lib/apt/lists/*` --> (1)
-
-`COPY /preprocessors/collage-detector/requirements.txt /app/requirements.txt`  --> (2)
-`RUN pip3 install --upgrade pip && \`
-    `pip install -r /app/requirements.txt`
-
-`COPY /schemas /app/schemas` --> (3)
-`COPY /preprocessors/collage-detector/ /app` --> (4)
-
-`EXPOSE 5000`
-`ENV FLASK_APP=detect.py`
-`USER python`
-`CMD [ "gunicorn", "detect:app", "-b", "0.0.0.0:5000", "--capture-output", "--log-level=debug" ]`
+(See https://github.com/Shared-Reality-Lab/IMAGE-server/tree/main/preprocessors for examples)
